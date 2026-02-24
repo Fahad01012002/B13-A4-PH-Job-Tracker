@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Dashboard | Dashboard</title>
+    <!-- tailwind and daisy UI -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <!-- font awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-blue-600">Job Dashboard</h1>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-4 py-8">
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+            <div class="bg-white p-6 rounded-xl shadow-md border-l-8 border-pink-500">
+                <h3 class="text-black-500 font-semibold uppercase text-sm">Total Jobs</h3>
+                <p id="total-count" class="text-4xl font-bold mt-2">8</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-md border-l-8 border-green-500">
+                <h3 class="text-green-500 font-semibold uppercase text-sm">Interviewing</h3>
+                <p id="interview-count" class="text-4xl font-bold mt-2 text-green-600">0</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-md border-l-8 border-red-500">
+                <h3 class="text-red-500 font-semibold uppercase text-sm">Rejected</h3>
+                <p id="rejected-count" class="text-4xl font-bold mt-2 text-red-600">0</p>
+            </div>
+        </section>
+
+        <section class="bg-white p-6 rounded-xl shadow-md">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold">Available Jobs</h2>
+                <div class="badge badge-info p-4 text-white font-bold">Active Jobs: <span id="section-count" class="ml-1">8</span></div>
+            </div>
+
+            <div role="tablist" class="tabs tabs-boxed mb-8 bg-gray-100">
+                <a role="tab" class="tab tab-active font-bold" onclick="switchTab('all', this)">All Jobs</a>
+                <a role="tab" class="tab font-bold" onclick="switchTab('interview', this)">Interview</a>
+                <a role="tab" class="tab font-bold" onclick="switchTab('rejected', this)">Rejected</a>
+            </div>
+
+            <div id="empty-state" class="hidden flex flex-col items-center py-20">
+                <img src="./jobs.png" class="w-[60px] mb-4 opacity-50">
+                <h3 class="text-2xl font-bold text-gray-400">No Jobs Available</h3>
+                <p class="text-gray-400">Please change your status to see jobs here.</p>
+            </div>
+
+            <div id="jobs-container" class="grid grid-cols-4 gap-6">
+                </div>
+        </section>
+    </main>
+
+    <script src="./script.js"></script>
+</body>
+</html>
